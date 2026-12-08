@@ -195,6 +195,12 @@ html:not(.js) .header{position:absolute}
 .doc ul,.doc ol{padding-left:1.3em;margin:0 0 1em}
 .doc li{margin-bottom:.4em}
 .doc a{text-underline-offset:3px}
+.doc h3{font-size:1.1rem;margin:1.4em 0 .4em}
+.table-wrap{overflow-x:auto;margin:0 0 1.2em;border:1px solid var(--accent);border-radius:16px}
+.doc table{width:100%;min-width:520px;border-collapse:collapse;font-size:.92em;line-height:1.45}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--accent)}
+.doc th{background:var(--bg-about);font-weight:600}
+.doc tr:last-child td{border-bottom:0}
 .toc{background:var(--bg-about);border-radius:var(--radius-card);padding:20px 24px;margin-bottom:24px}
 .toc h2{font-size:1.1rem;margin:0 0 .5em}
 .toc ol{margin:0;padding-left:1.2em;list-style:none}
@@ -210,6 +216,8 @@ html:not(.js) [data-print]{display:none}
   .doc a[href^="http"]::after{content:" (" attr(href) ")"}
   .doc h2{break-after:avoid}
   .doc section{break-inside:avoid}
+  .table-wrap{overflow:visible;border-color:#000}
+  .doc th{background:none}
 }
 
 @page{margin:18mm}
@@ -217,3 +225,5 @@ html:not(.js) [data-print]{display:none}
   .footer p,.doc__meta{color:#000}
   .footer nav{display:none}
 }
+
+.footer li{white-space:nowrap}
