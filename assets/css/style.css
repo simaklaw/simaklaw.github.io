@@ -276,3 +276,5 @@ html:not(.js) [data-print]{display:none}
 }
 
 .footer li{white-space:nowrap}
+
+.card__actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
