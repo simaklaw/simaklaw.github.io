@@ -51,6 +51,8 @@ html[data-theme="ink"] .accent{font-family:var(--font-sans);font-style:normal;co
 html[data-theme="ink"] .card{box-shadow:none}
 html[data-theme="ink"] .hero h1{letter-spacing:-.045em}
 
+html[data-theme] .accent{background:none;-webkit-text-fill-color:currentColor}
+
 /* Страница выбора оформления */
 .lab__grid{display:grid;gap:16px;margin:0 0 40px}
 .lab__card{background:var(--card);border:var(--card-border);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow)}

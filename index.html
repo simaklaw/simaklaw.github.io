@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Simaklaw — детские игры для Android</title>
-  <meta name="description" content="Simaklaw — самозанятый разработчик Android-игр для малышей и их родителей. Приложение «Бизиборд-кнопочки», политика конфиденциальности, оферта, оплата и возврат.">
+  <title>Simaklaw studio — детские игры для Android</title>
+  <meta name="description" content="Simaklaw studio — самозанятый разработчик Android-игр для малышей и их родителей. Приложение «Бизиборд-кнопочки», политика конфиденциальности, оферта, оплата и возврат.">
   <link rel="canonical" href="https://simaklaw.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Simaklaw">
-  <meta property="og:title" content="Simaklaw — детские игры для Android">
+  <meta property="og:site_name" content="Simaklaw studio">
+  <meta property="og:title" content="Simaklaw studio — детские игры для Android">
   <meta property="og:description" content="Самозанятый разработчик Android-игр для малышей и их родителей.">
   <meta property="og:url" content="https://simaklaw.github.io/">
   <meta name="theme-color" content="#FFF9F2" media="(prefers-color-scheme: light)">
@@ -25,7 +25,7 @@
 
   <header class="header">
     <div class="pill">
-      <a class="brand" href="/">Simaklaw</a>
+      <a class="brand" href="/">Simaklaw studio</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню">
         <span></span><span></span>
       </button>
@@ -43,7 +43,7 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__inner">
-        <h1 id="hero-title">Детские игры для Android<span class="accent">от Simaklaw</span></h1>
+        <h1 id="hero-title">Детские игры для Android<span class="accent">от Simaklaw studio</span></h1>
         <p>Простые приложения для малышей и их родителей. Первое из них — «Бизиборд-кнопочки»: три комнаты в одной игре.</p>
         <a class="btn btn--primary" href="#apps">
           <span class="btn__icon" aria-hidden="true">
@@ -57,7 +57,7 @@
     <section class="about" aria-labelledby="about-title">
       <div class="wrap">
         <h2 class="sr-only" id="about-title">О разработчике</h2>
-        <p class="about__lead">Simaklaw — самозанятый разработчик Android-игр. Я делаю приложения для малышей: <span class="accent">без регистрации</span> и без сбора личных данных самим приложением.</p>
+        <p class="about__lead">Simaklaw studio — самозанятый разработчик Android-игр. Я делаю приложения для малышей: <span class="accent">без регистрации</span> и без сбора личных данных самим приложением.</p>
         <div class="about__actions">
           <a class="btn btn--primary" href="mailto:simaklaw.vl@gmail.com">
             <span class="btn__icon" aria-hidden="true">
@@ -78,29 +78,47 @@
             <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="14" r="5" fill="currentColor"/></svg>
             <span>Как устроены приложения</span>
           </div>
-          <p class="about__text">Приложение не просит имя и почту, а прогресс игры хранит только на устройстве. Реклама, если она есть, показывается через Рекламную сеть Яндекса с ограничениями для детской аудитории.</p>
+          <p class="about__text">Каждую игру я делаю сам: придумываю, программирую и публикую. Звуки животных и пузырьков в «Бизиборд-кнопочках» — собственные записи автора, остальные сделаны синтезатором.</p>
         </div>
       </div>
     </section>
 
     <section class="apps" id="apps" aria-labelledby="apps-title">
-      <div class="wrap apps__grid">
+      <div class="wrap apps__bar">
         <div class="apps__head">
           <h2 id="apps-title">Приложения</h2>
           <p>Игры, которые можно скачать в RuStore.</p>
         </div>
-        <div class="apps__list">
-          <article class="card reveal">
-            <img src="/assets/img/bizi-knopochki-icon.png" width="96" height="96" alt="Значок приложения «Бизиборд-кнопочки»">
-            <div>
+        <div class="carousel__ctrl" aria-hidden="false">
+          <button class="carousel__btn" type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="carousel__btn" type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="carousel" data-carousel data-count="1" role="region" aria-roledescription="карусель" aria-label="Приложения">
+        <div class="carousel__scroll" tabindex="0">
+          <div class="carousel__track">
+          <article class="slide" style="--s1:#FFB955;--s2:#FF9F2A;--ink:#3A1F00">
+            <div class="slide__art" aria-hidden="true">
+              <span class="slide__dot" style="--c:#FF6B63;--x:8%;--y:18%;--s:64px"></span>
+              <span class="slide__dot" style="--c:#3ED598;--x:78%;--y:12%;--s:44px"></span>
+              <span class="slide__dot" style="--c:#4A9EFF;--x:14%;--y:70%;--s:36px"></span>
+              <span class="slide__dot" style="--c:#8B5CFF;--x:84%;--y:66%;--s:78px"></span>
+              <div class="slide__icon"><img src="/assets/img/bizi-knopochki-icon.png" width="120" height="120" alt="" draggable="false"></div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__tag">Игра для Android · 0+</p>
               <h3>Бизиборд-кнопочки</h3>
-              <p>Три комнаты в одной игре: бизиборд с тактильными элементами, кнопочки с голосами животных и пупырки. Возраст 0+.</p>
+              <p class="slide__text">Три комнаты в одной игре: бизиборд с тактильными элементами, кнопочки с голосами животных и пупырки.</p>
+              <ul class="slide__chips"><li>Бизиборд</li><li>Кнопочки</li><li>Пупырки</li></ul>
               <div class="card__actions">
-                <a class="btn btn--primary btn--plain" href="https://www.rustore.ru/catalog/app/com.bizi.knopochki" rel="noopener">Скачать в RuStore</a>
+                <a class="btn btn--primary" href="/bizi-knopochki/"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Подробнее</a>
+                <a class="btn btn--secondary btn--plain" href="https://www.rustore.ru/catalog/app/com.bizi.knopochki" rel="noopener">RuStore</a>
               </div>
             </div>
           </article>
+          </div>
         </div>
+        <div class="wrap"><div class="carousel__bar" aria-hidden="true"><span></span></div></div>
       </div>
     </section>
 
@@ -123,7 +141,7 @@
 
   <footer class="footer">
     <div class="wrap footer__grid">
-      <p>© 2026 Simaklaw. Самозанятый, Симаков Владислав Юрьевич, ИНН 253202682567</p>
+      <p>© 2026 Simaklaw studio. Самозанятый, Симаков Владислав Юрьевич, ИНН 253202682567</p>
       <nav aria-label="Документы и контакты">
         <ul>
           <li><a href="/privacy/">Политика</a></li>

@@ -64,6 +64,114 @@
     }
   });
 
+
+  /* Карусель приложений: родной скролл со snap (на телефоне инерция системная),
+     мышью тянется 1:1, после отпускания продолжает по инерции и притягивается к карточке,
+     у краёв упруго сопротивляется. Всё через transform и scrollLeft. */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-carousel]"), function (root) {
+    var sc = root.querySelector(".carousel__scroll");
+    var track = root.querySelector(".carousel__track");
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".slide"));
+    var bar = root.querySelector(".carousel__bar span");
+    var scope = root.parentElement;
+    var prev = scope.querySelector('[data-dir="-1"]');
+    var next = scope.querySelector('[data-dir="1"]');
+    var raf = 0;
+
+    function max() { return sc.scrollWidth - sc.clientWidth; }
+    function update() {
+      raf = 0;
+      var m = max(), x = sc.scrollLeft, w = sc.clientWidth;
+      root.setAttribute("data-fit", m <= 2 ? "true" : "false");
+      if (prev) prev.disabled = x <= 2;
+      if (next) next.disabled = x >= m - 2;
+      if (bar) bar.style.transform = "scaleX(" + (m > 0 ? Math.min(1, (x + w) / sc.scrollWidth) : 1).toFixed(3) + ")";
+      if (reduce) return;
+      var vc = sc.getBoundingClientRect().left + w / 2;
+      slides.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var o = ((r.left + r.width / 2) - vc) / w;
+        el.style.setProperty("--o", o.toFixed(3));
+        el.style.setProperty("--d", Math.min(1, Math.abs(o) * 1.2).toFixed(3));
+      });
+    }
+    function sched() { if (!raf) raf = requestAnimationFrame(update); }
+    sc.addEventListener("scroll", sched, { passive: true });
+    window.addEventListener("resize", sched);
+    update();
+
+    function step() {
+      var a = slides[0], b = slides[1];
+      return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth;
+    }
+    function go(dir) { sc.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" }); }
+    if (prev) prev.addEventListener("click", function () { go(-1); });
+    if (next) next.addEventListener("click", function () { go(1); });
+    sc.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+
+    /* Перетаскивание мышью */
+    var drag = null, moved = false;
+    sc.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0 || max() <= 2) return;
+      if (momentum) { cancelAnimationFrame(momentum); momentum = 0; }
+      drag = { x: e.clientX, left: sc.scrollLeft, pts: [{ t: e.timeStamp, x: e.clientX }] };
+      moved = false;
+      track.style.transition = "none";
+      sc.setPointerCapture(e.pointerId);
+    });
+    sc.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; sc.classList.add("is-dragging"); }
+      if (!moved) return;
+      var want = drag.left - dx, m = max();
+      var clamped = Math.max(0, Math.min(m, want));
+      sc.scrollLeft = clamped;
+      track.style.transform = want === clamped ? "" : "translate3d(" + (-(want - clamped) * 0.3).toFixed(1) + "px,0,0)";
+      drag.pts.push({ t: e.timeStamp, x: e.clientX });
+      while (drag.pts.length > 2 && e.timeStamp - drag.pts[0].t > 100) drag.pts.shift();
+    });
+    var momentum = 0;
+    function snap() {
+      var pad = parseFloat(getComputedStyle(sc).scrollPaddingLeft) || 0;
+      var x = sc.scrollLeft, best = 0, bd = 1e9;
+      slides.forEach(function (el) {
+        var t = el.offsetLeft - pad, d = Math.abs(t - x);
+        if (d < bd) { bd = d; best = t; }
+      });
+      sc.classList.remove("is-dragging");
+      sc.scrollTo({ left: Math.max(0, Math.min(max(), best)), behavior: reduce ? "auto" : "smooth" });
+    }
+    function end(e) {
+      if (!drag) return;
+      var d = drag; drag = null;
+      try { sc.releasePointerCapture(e.pointerId); } catch (_) {}
+      track.style.transition = "transform .5s cubic-bezier(.32,.72,0,1)";
+      track.style.transform = "";
+      if (!moved) return;
+      var a = d.pts[0], b = d.pts[d.pts.length - 1];
+      var v = b.t > a.t ? -(b.x - a.x) / (b.t - a.t) : 0; /* px/мс, знак — направление скролла */
+      if (reduce || Math.abs(v) < 0.1) { snap(); return; }
+      var last = performance.now();
+      (function tick(now) {
+        var dt = Math.min(32, now - last); last = now;
+        v *= Math.pow(0.94, dt / 16);
+        var nx = sc.scrollLeft + v * dt, m = max();
+        sc.scrollLeft = Math.max(0, Math.min(m, nx));
+        if (Math.abs(v) < 0.05 || nx < 0 || nx > m) { momentum = 0; snap(); return; }
+        momentum = requestAnimationFrame(tick);
+      })(last);
+    }
+    sc.addEventListener("pointerup", end);
+    sc.addEventListener("pointercancel", end);
+    sc.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    sc.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  });
+
   /* Подсветка пункта меню для раздела на экране (только якоря этой страницы) */
   var links = Array.prototype.slice.call(
     document.querySelectorAll('.nav-panel a[href^="#"]')

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Лаборатория дизайна — Simaklaw</title>
+  <title>Лаборатория дизайна — Simaklaw studio</title>
   <meta name="description" content="Выбор оформления сайта (закрытая страница).">
   <link rel="canonical" href="https://simaklaw.github.io/design-lab/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:site_name" content="Simaklaw">
-  <meta property="og:title" content="Лаборатория дизайна — Simaklaw">
+  <meta property="og:site_name" content="Simaklaw studio">
+  <meta property="og:title" content="Лаборатория дизайна — Simaklaw studio">
   <meta property="og:description" content="Выбор оформления сайта (закрытая страница).">
   <meta property="og:url" content="https://simaklaw.github.io/design-lab/">
   <meta name="theme-color" content="#FFF9F2" media="(prefers-color-scheme: light)">
@@ -24,7 +24,7 @@
   <a class="skip" href="#main">Перейти к содержимому</a>
   <header class="header">
     <div class="pill">
-      <a class="brand" href="/">Simaklaw</a>
+      <a class="brand" href="/">Simaklaw studio</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню">
         <span></span><span></span>
       </button>
@@ -75,6 +75,104 @@
           <a class="btn btn--primary btn--plain" href="/?theme=ink">Главная в этом стиле</a>
         </article>
       </div>
+      <section class="apps lab__apps" aria-labelledby="lab-car">
+        <h2 id="lab-car" class="sr-only">Образец карусели</h2>
+        <p class="lab__src wrap">Образец карусели на четырёх карточках (кроме первой это заготовки, не реальные игры). На главной она появится, когда приложений станет больше одного.</p>
+        
+      <div class="wrap apps__bar">
+        <div class="apps__head">
+          <h2 id="lab-car-h">Приложения</h2>
+          <p>Образец карусели.</p>
+        </div>
+        <div class="carousel__ctrl" aria-hidden="false">
+          <button class="carousel__btn" type="button" data-dir="-1" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="carousel__btn" type="button" data-dir="1" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="carousel" data-carousel data-count="4" role="region" aria-roledescription="карусель" aria-label="Приложения">
+        <div class="carousel__scroll" tabindex="0">
+          <div class="carousel__track">
+          <article class="slide" style="--s1:#FFB955;--s2:#FF9F2A;--ink:#3A1F00">
+            <div class="slide__art" aria-hidden="true">
+              <span class="slide__dot" style="--c:#FF6B63;--x:8%;--y:18%;--s:64px"></span>
+              <span class="slide__dot" style="--c:#3ED598;--x:78%;--y:12%;--s:44px"></span>
+              <span class="slide__dot" style="--c:#4A9EFF;--x:14%;--y:70%;--s:36px"></span>
+              <span class="slide__dot" style="--c:#8B5CFF;--x:84%;--y:66%;--s:78px"></span>
+              <div class="slide__icon"><img src="/assets/img/bizi-knopochki-icon.png" width="120" height="120" alt="" draggable="false"></div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__tag">Игра для Android · 0+</p>
+              <h3>Бизиборд-кнопочки</h3>
+              <p class="slide__text">Три комнаты в одной игре: бизиборд, кнопочки и пупырки.</p>
+              <ul class="slide__chips"><li>Бизиборд</li><li>Кнопочки</li><li>Пупырки</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--primary" href="/bizi-knopochki/"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Подробнее</a>
+                <a class="btn btn--secondary btn--plain" href="https://www.rustore.ru/catalog/app/com.bizi.knopochki" rel="noopener">RuStore</a>
+              </div>
+            </div>
+          </article>
+          <article class="slide" style="--s1:#9CD3FF;--s2:#5FA8F0;--ink:#0B2A4A">
+            <div class="slide__art" aria-hidden="true">
+              <span class="slide__dot" style="--c:#FFD54A;--x:8%;--y:18%;--s:64px"></span>
+              <span class="slide__dot" style="--c:#FF6B63;--x:78%;--y:12%;--s:44px"></span>
+              <span class="slide__dot" style="--c:#fff;--x:14%;--y:70%;--s:36px"></span>
+              <span class="slide__dot" style="--c:#8B5CFF;--x:84%;--y:66%;--s:78px"></span>
+              <div class="slide__icon"><span class="slide__ph" aria-hidden="true"></span></div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__tag">Заготовка карточки</p>
+              <h3>Образец: игра 2</h3>
+              <p class="slide__text">Так будет выглядеть следующая игра со своими цветами и значком.</p>
+              <ul class="slide__chips"><li>Логика</li><li>Слова</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--primary" href="/design-lab/"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Подробнее</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="slide" style="--s1:#B9E8CE;--s2:#6FCB9C;--ink:#0B3A24">
+            <div class="slide__art" aria-hidden="true">
+              <span class="slide__dot" style="--c:#FFAA3D;--x:8%;--y:18%;--s:64px"></span>
+              <span class="slide__dot" style="--c:#4A9EFF;--x:78%;--y:12%;--s:44px"></span>
+              <span class="slide__dot" style="--c:#fff;--x:14%;--y:70%;--s:36px"></span>
+              <span class="slide__dot" style="--c:#FF6B63;--x:84%;--y:66%;--s:78px"></span>
+              <div class="slide__icon"><span class="slide__ph" aria-hidden="true"></span></div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__tag">Заготовка карточки</p>
+              <h3>Образец: игра 3</h3>
+              <p class="slide__text">Каждая карточка получает цвет из значка приложения.</p>
+              <ul class="slide__chips"><li>Мини-игры</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--primary" href="/design-lab/"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Подробнее</a>
+                
+              </div>
+            </div>
+          </article>
+          <article class="slide" style="--s1:#D9C9FF;--s2:#A98BFF;--ink:#241050">
+            <div class="slide__art" aria-hidden="true">
+              <span class="slide__dot" style="--c:#FFD54A;--x:8%;--y:18%;--s:64px"></span>
+              <span class="slide__dot" style="--c:#3ED598;--x:78%;--y:12%;--s:44px"></span>
+              <span class="slide__dot" style="--c:#fff;--x:14%;--y:70%;--s:36px"></span>
+              <span class="slide__dot" style="--c:#FF6B63;--x:84%;--y:66%;--s:78px"></span>
+              <div class="slide__icon"><span class="slide__ph" aria-hidden="true"></span></div>
+            </div>
+            <div class="slide__body">
+              <p class="slide__tag">Заготовка карточки</p>
+              <h3>Образец: игра 4</h3>
+              <p class="slide__text">Карусель листается пальцем, мышью, стрелками и кнопками.</p>
+              <ul class="slide__chips"><li>Образец</li></ul>
+              <div class="card__actions">
+                <a class="btn btn--primary" href="/design-lab/"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Подробнее</a>
+                
+              </div>
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="wrap"><div class="carousel__bar" aria-hidden="true"><span></span></div></div>
+      </div>
+      </section>
       <section aria-labelledby="lab-apps">
         <h2 id="lab-apps">Страницы приложений</h2>
         <p>У каждого приложения будет своя страница с собственным стилем: цвета берутся из значка и характера игры. Первый образец — «Бизиборд-кнопочки»: оранжевый фон, желейные кнопки, пупырки, которые можно лопать прямо на странице.</p>
@@ -84,7 +182,7 @@
   </main>
   <footer class="footer">
     <div class="wrap footer__grid">
-      <p>© 2026 Simaklaw. Самозанятый, Симаков Владислав Юрьевич, ИНН 253202682567</p>
+      <p>© 2026 Simaklaw studio. Самозанятый, Симаков Владислав Юрьевич, ИНН 253202682567</p>
       <nav aria-label="Документы и контакты">
         <ul>
           <li><a href="/privacy/">Политика</a></li>
