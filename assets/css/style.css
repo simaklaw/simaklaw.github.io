@@ -183,3 +183,37 @@ html:not(.js) .header{position:absolute}
   .card{box-shadow:none;border:1px solid #000}
   a{color:#000;text-decoration:underline}
 }
+
+/* ===== Страницы документов ===== */
+.doc{max-width:calc(70ch + var(--gutter) * 2);padding-top:112px;padding-bottom:72px;font-size:17.5px;line-height:1.6}
+.doc__head{margin-bottom:32px}
+.doc h1{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.3em}
+.doc__meta{color:var(--text-muted);font-size:15px;margin-bottom:1em}
+.doc__lead{font-size:1.1em;margin-bottom:1.2em}
+.doc h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:1.8em 0 .5em;scroll-margin-top:96px}
+.doc section{scroll-margin-top:96px}
+.doc ul,.doc ol{padding-left:1.3em;margin:0 0 1em}
+.doc li{margin-bottom:.4em}
+.doc a{text-underline-offset:3px}
+.toc{background:var(--bg-about);border-radius:var(--radius-card);padding:20px 24px;margin-bottom:24px}
+.toc h2{font-size:1.1rem;margin:0 0 .5em}
+.toc ol{margin:0;padding-left:1.2em;list-style:none}
+.toc li{margin-bottom:.25em}
+.app__head{display:grid;gap:12px;justify-items:start}
+.app__head img{width:96px;height:96px;border-radius:22px}
+.app__head h1,.app__head p{margin:0}
+html:not(.js) [data-print]{display:none}
+
+@media print{
+  .toc,.doc__print{display:none!important}
+  .doc{max-width:none;padding:0;font-size:12pt}
+  .doc a[href^="http"]::after{content:" (" attr(href) ")"}
+  .doc h2{break-after:avoid}
+  .doc section{break-inside:avoid}
+}
+
+@page{margin:18mm}
+@media print{
+  .footer p,.doc__meta{color:#000}
+  .footer nav{display:none}
+}

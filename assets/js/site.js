@@ -74,4 +74,10 @@
       if (sec) so.observe(sec);
     });
   }
+
+  /* Кнопка «Версия для печати» */
+  var printBtn = document.querySelector("[data-print]");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () { window.print(); });
+  }
 })();
