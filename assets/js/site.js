@@ -31,7 +31,7 @@
   }
 
   /* Появление карточек справа */
-  var reveals = document.querySelectorAll(".reveal");
+  var reveals = document.querySelectorAll(".reveal,.rise,.bz-joy");
   if ("IntersectionObserver" in window && reveals.length) {
     var io = new IntersectionObserver(
       function (entries) {
@@ -48,6 +48,21 @@
   } else {
     reveals.forEach(function (el) { el.classList.add("is-visible"); });
   }
+
+  /* Игрушки на странице приложения: кнопки нажимаются, пупырки лопаются (только украшение, без звука) */
+  document.addEventListener("pointerdown", function (e) {
+    var j = e.target.closest && e.target.closest(".jelly");
+    if (j) {
+      j.classList.add("is-pressed");
+      setTimeout(function () { j.classList.remove("is-pressed"); }, 160);
+      return;
+    }
+    var b = e.target.closest && e.target.closest(".bubble");
+    if (b && !b.classList.contains("is-popped")) {
+      b.classList.add("is-popped");
+      setTimeout(function () { b.classList.remove("is-popped"); }, 2500);
+    }
+  });
 
   /* Подсветка пункта меню для раздела на экране (только якоря этой страницы) */
   var links = Array.prototype.slice.call(
