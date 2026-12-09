@@ -73,41 +73,89 @@
     var sc = root.querySelector(".carousel__scroll");
     var track = root.querySelector(".carousel__track");
     var slides = Array.prototype.slice.call(track.querySelectorAll(".slide"));
-    var bar = root.querySelector(".carousel__bar span");
-    var scope = root.parentElement;
-    var prev = scope.querySelector('[data-dir="-1"]');
-    var next = scope.querySelector('[data-dir="1"]');
-    var raf = 0;
+    var dotsBox = root.querySelector(".carousel__dots");
+    var status = root.parentElement.querySelector(".filters__status");
+    var chips = Array.prototype.slice.call(root.parentElement.querySelectorAll(".filter"));
+    var dots = [];
+    var raf = 0, active = 0;
 
+    function visible() { return slides.filter(function (el) { return !el.hidden; }); }
     function max() { return sc.scrollWidth - sc.clientWidth; }
+    function buildDots() {
+      if (!dotsBox) return;
+      dotsBox.textContent = "";
+      dots = visible().map(function (el, i, all) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.className = "carousel__dot";
+        d.setAttribute("aria-label", "Карточка " + (i + 1) + " из " + all.length);
+        d.addEventListener("click", function () { goTo(i); });
+        dotsBox.appendChild(d);
+        return d;
+      });
+      dotsBox.hidden = dots.length < 2;
+    }
+    function pad() { return parseFloat(getComputedStyle(sc).scrollPaddingLeft) || 0; }
+    function goTo(i) {
+      var el = visible()[i];
+      if (!el) return;
+      sc.scrollTo({ left: Math.max(0, Math.min(max(), el.offsetLeft - pad())), behavior: reduce ? "auto" : "smooth" });
+    }
     function update() {
       raf = 0;
-      var m = max(), x = sc.scrollLeft, w = sc.clientWidth;
+      var m = max(), w = sc.clientWidth;
       root.setAttribute("data-fit", m <= 2 ? "true" : "false");
-      if (prev) prev.disabled = x <= 2;
-      if (next) next.disabled = x >= m - 2;
-      if (bar) bar.style.transform = "scaleX(" + (m > 0 ? Math.min(1, (x + w) / sc.scrollWidth) : 1).toFixed(3) + ")";
-      if (reduce) return;
-      var vc = sc.getBoundingClientRect().left + w / 2;
-      slides.forEach(function (el) {
+      var vc = sc.getBoundingClientRect().left + w / 2, best = 0, bd = 1e9;
+      visible().forEach(function (el, i) {
         var r = el.getBoundingClientRect();
         var o = ((r.left + r.width / 2) - vc) / w;
-        el.style.setProperty("--o", o.toFixed(3));
-        el.style.setProperty("--d", Math.min(1, Math.abs(o) * 1.2).toFixed(3));
+        if (Math.abs(o) < bd) { bd = Math.abs(o); best = i; }
+        if (!reduce) {
+          el.style.setProperty("--o", o.toFixed(3));
+          el.style.setProperty("--d", Math.min(1, Math.abs(o) * 1.4).toFixed(3));
+        }
+      });
+      if (sc.scrollLeft >= m - 2 && m > 2) best = dots.length - 1;
+      active = best;
+      dots.forEach(function (d, i) {
+        if (i === best) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
       });
     }
     function sched() { if (!raf) raf = requestAnimationFrame(update); }
     sc.addEventListener("scroll", sched, { passive: true });
     window.addEventListener("resize", sched);
+
+    /* Фильтр по жанрам: ничего не выбрано — видны все, несколько выбранных — видны подходящие под любой */
+    function applyFilter() {
+      var on = chips.filter(function (c) { return c.getAttribute("aria-pressed") === "true"; })
+                    .map(function (c) { return c.getAttribute("data-tag"); });
+      var shown = 0;
+      slides.forEach(function (el) {
+        var tags = (el.getAttribute("data-tags") || "").split(" ");
+        var ok = !on.length || on.some(function (t) { return tags.indexOf(t) > -1; });
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (status) status.textContent = on.length ? "Показано: " + shown + " из " + slides.length : "";
+      sc.scrollTo({ left: 0, behavior: "auto" });
+      buildDots();
+      sched();
+    }
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        c.setAttribute("aria-pressed", c.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop");
+        applyFilter();
+      });
+    });
+    buildDots();
     update();
 
     function step() {
-      var a = slides[0], b = slides[1];
+      var v = visible(), a = v[0], b = v[1];
       return b ? b.offsetLeft - a.offsetLeft : a.offsetWidth;
     }
     function go(dir) { sc.scrollBy({ left: dir * step(), behavior: reduce ? "auto" : "smooth" }); }
-    if (prev) prev.addEventListener("click", function () { go(-1); });
-    if (next) next.addEventListener("click", function () { go(1); });
     sc.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
@@ -137,10 +185,10 @@
     });
     var momentum = 0;
     function snap() {
-      var pad = parseFloat(getComputedStyle(sc).scrollPaddingLeft) || 0;
+      var pd = pad();
       var x = sc.scrollLeft, best = 0, bd = 1e9;
-      slides.forEach(function (el) {
-        var t = el.offsetLeft - pad, d = Math.abs(t - x);
+      visible().forEach(function (el) {
+        var t = el.offsetLeft - pd, d = Math.abs(t - x);
         if (d < bd) { bd = d; best = t; }
       });
       sc.classList.remove("is-dragging");
@@ -211,7 +259,10 @@
   var art = document.querySelector(".hero__art");
   var mark = document.querySelector(".mark");
   if (hero && art && mark && fine && !calm) {
-    hero.addEventListener("pointermove", function (e) {
+    var pRaf = 0, pEvt = null;
+    var applyParallax = function () {
+      pRaf = 0;
+      var e = pEvt; if (!e) return;
       var r = hero.getBoundingClientRect();
       var px = ((e.clientX - r.left) / r.width - 0.5) * 2;
       var py = ((e.clientY - r.top) / r.height - 0.5) * 2;
@@ -219,11 +270,62 @@
       art.style.setProperty("--py", py.toFixed(3));
       mark.style.setProperty("--ry", (px * 16).toFixed(1) + "deg");
       mark.style.setProperty("--rx", (-py * 12).toFixed(1) + "deg");
+    };
+    hero.addEventListener("pointermove", function (e) {
+      pEvt = e;
+      if (!pRaf) pRaf = requestAnimationFrame(applyParallax);
     });
     hero.addEventListener("pointerleave", function () {
+      pEvt = null;
       art.style.setProperty("--px", 0); art.style.setProperty("--py", 0);
       mark.style.setProperty("--ry", "0deg"); mark.style.setProperty("--rx", "0deg");
     });
+  }
+
+  /* Кнопки «Смотреть игры» и «Написать автору»: буквы по очереди перекатываются при наведении */
+  if (fine && !calm) {
+    document.querySelectorAll(".about__actions .btn--primary, .hero .btn--primary").forEach(function (btn) {
+      var node = null;
+      btn.childNodes.forEach(function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) node = n; });
+      if (!node) return;
+      var text = node.nodeValue.trim();
+      var wrap = document.createElement("span");
+      wrap.className = "roll";
+      wrap.setAttribute("aria-hidden", "true");
+      Array.prototype.forEach.call(text, function (ch, i) {
+        var l = document.createElement("span");
+        l.className = "roll__l";
+        l.style.setProperty("--i", i);
+        var c = ch === " " ? "\u00A0" : ch;
+        l.innerHTML = "<span></span><span></span>";
+        l.children[0].textContent = c; l.children[1].textContent = c;
+        wrap.appendChild(l);
+      });
+      btn.setAttribute("aria-label", text);
+      btn.replaceChild(wrap, node);
+    });
+  }
+
+  /* Оценка на странице игры: звёзды ничего не отправляют, только ведут в RuStore */
+  var rate = document.querySelector(".rate");
+  if (rate) {
+    var stars = Array.prototype.slice.call(rate.querySelectorAll(".star"));
+    var hint = rate.querySelector(".rate__hint");
+    var val = 0;
+    var thanks = "Спасибо! Здесь оценка нигде не сохраняется. Поставьте её в RuStore, это поможет другим родителям найти игру.";
+    var paint = function (n) { stars.forEach(function (st, i) { st.classList.toggle("on", i < n); }); };
+    stars.forEach(function (st, i) {
+      st.addEventListener("mouseenter", function () { paint(i + 1); });
+      st.addEventListener("focus", function () { paint(i + 1); });
+      st.addEventListener("click", function () {
+        val = i + 1; paint(val);
+        st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop");
+        stars.forEach(function (x, j) { x.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+        if (hint) hint.textContent = thanks;
+      });
+    });
+    rate.addEventListener("mouseleave", function () { paint(val); });
+    rate.addEventListener("focusout", function () { paint(val); });
   }
   if (fine && !calm) {
     document.querySelectorAll(".btn--store").forEach(function (btn) {

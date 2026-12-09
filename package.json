@@ -1,0 +1,11 @@
+{
+  "name": "simaklaw-github-io",
+  "private": true,
+  "description": "Только проверки разметки. Сайт остаётся статикой без сборки.",
+  "scripts": {
+    "check": "html-validate index.html 404.html \"*/index.html\""
+  },
+  "devDependencies": {
+    "html-validate": "^9.0.0"
+  }
+}
