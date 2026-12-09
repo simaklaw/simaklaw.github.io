@@ -1,0 +1,63 @@
+/* Варианты оформления сайта. Включаются параметром ?theme=... (см. /design-lab/).
+   Это режим выбора: после решения останется один вариант, остальные будут удалены. */
+
+/* Тёплый шоурум: белые карточки на светло-сером, один тёплый акцент только на главной кнопке */
+html[data-theme="showroom"]{
+  --bg:#F7F7F7;--bg-about:#FFFFFF;--text:#181825;--text-muted:#5F5F66;--card:#FFFFFF;
+  --accent:#E3E3E3;--accent-hover:#D5D5D5;
+  --btn-primary-bg:#F69251;--btn-primary-bg-hover:#F28238;--btn-primary-text:#000;
+  --btn-icon-bg:#fff;--btn-icon-fg:#181825;
+  --pill-bg:rgba(255,255,255,.92);
+  --shadow:0 2px 3px -2px rgba(24,24,37,.12),0 10px 30px rgba(24,24,37,.04);
+  --hero-from:#F7F7F7;--hero-via:#F7F7F7;--hero-to:#FDE6D2;
+  --focus:#B4540A;--h-weight:400;--radius-card:24px;
+}
+html[data-theme="showroom"] .accent{font-family:var(--font-sans);font-style:normal;color:var(--text-muted)}
+html[data-theme="showroom"] .hero h1,html[data-theme="showroom"] h2{letter-spacing:-.03em}
+
+/* Швейцарская сетка: бежевый, графит, жёсткие углы, чёткая типографика */
+html[data-theme="swiss"]{
+  --bg:#F5F1E8;--bg-about:#EAE3D4;--text:#1B1A17;--text-muted:#5A5347;--card:#FFFFFF;
+  --accent:#B38B6D;--accent-hover:#A07A5D;
+  --btn-primary-bg:#1B1A17;--btn-primary-bg-hover:#000;--btn-primary-text:#F5F1E8;
+  --btn-icon-bg:#F5F1E8;--btn-icon-fg:#1B1A17;
+  --pill-bg:rgba(245,241,232,.94);
+  --shadow:none;--card-border:1px solid #1B1A17;
+  --hero-from:#F5F1E8;--hero-via:#F5F1E8;--hero-to:#EAE3D4;
+  --focus:#1B1A17;--h-weight:700;--radius-card:0px;--radius-btn:2px;--radius-pill:4px;--overlap:0px;
+}
+html[data-theme="swiss"] .accent{font-family:var(--font-sans);font-style:normal;color:#8A6446;font-weight:700}
+html[data-theme="swiss"] .btn__icon,html[data-theme="swiss"] .menu-btn{border-radius:2px}
+html[data-theme="swiss"] .card img{border-radius:4px}
+html[data-theme="swiss"] .hero{text-align:left;justify-content:flex-start}
+html[data-theme="swiss"] .hero__inner{max-width:var(--maxw);width:100%;margin:0 auto;padding:0 var(--gutter)}
+html[data-theme="swiss"] .hero p{margin-left:0}
+html[data-theme="swiss"] .about{border-radius:0;border-top:1px solid #1B1A17}
+html[data-theme="swiss"] .divider::before,html[data-theme="swiss"] .divider::after{border-radius:0}
+html[data-theme="swiss"] .hero h1{letter-spacing:-.04em}
+
+/* Графит и чернила: ни одного цвета, цвет приносят только значки приложений */
+html[data-theme="ink"]{
+  --bg:#FFFFFF;--bg-about:#F2F2F2;--text:#141414;--text-muted:#6A6A6A;--card:#FFFFFF;
+  --accent:#E6E6E6;--accent-hover:#D8D8D8;
+  --btn-primary-bg:#141414;--btn-primary-bg-hover:#000;--btn-primary-text:#FFFFFF;
+  --btn-icon-bg:#fff;--btn-icon-fg:#141414;
+  --pill-bg:rgba(255,255,255,.92);
+  --shadow:0 8px 40px rgba(0,0,0,.04);--card-border:1px solid #EDEDED;
+  --hero-from:#FFFFFF;--hero-via:#FFFFFF;--hero-to:#F2F2F2;
+  --focus:#141414;--h-weight:600;--radius-card:20px;
+}
+html[data-theme="ink"] .accent{font-family:var(--font-sans);font-style:normal;color:#9A9A9A;font-weight:500}
+html[data-theme="ink"] .card{box-shadow:none}
+html[data-theme="ink"] .hero h1{letter-spacing:-.045em}
+
+html[data-theme] .accent{background:none;-webkit-text-fill-color:currentColor}
+
+/* Страница выбора оформления */
+.lab__grid{display:grid;gap:16px;margin:0 0 40px}
+.lab__card{background:var(--card);border:var(--card-border);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow)}
+.lab__card h2{font-size:1.4rem;margin:.6em 0 .3em}
+.lab__src{font-size:14px;color:var(--text-muted)}
+.lab__sw{display:flex;gap:0;border-radius:12px;overflow:hidden;width:max-content;border:1px solid var(--accent)}
+.lab__sw i{display:block;width:44px;height:44px}
+@media (min-width:760px){.lab__grid{grid-template-columns:1fr 1fr}}
