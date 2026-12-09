@@ -1,0 +1,21 @@
+name: checks
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Запрет плейсхолдеров
+        run: "! grep -rnE '\\[\\[|ЗАПОЛНИТЬ' --include='*.html' ."
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx html-validate "index.html" "404.html" "*/index.html"
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --accept 200,429
+            --exclude 'rustore\.ru' --exclude 'yandex\.ru' --exclude 'simaklaw\.github\.io'
+            './**/*.html'
