@@ -297,8 +297,11 @@
         l.className = "roll__l";
         l.style.setProperty("--i", i);
         var c = ch === " " ? "\u00A0" : ch;
-        l.innerHTML = "<span></span><span></span>";
-        l.children[0].textContent = c; l.children[1].textContent = c;
+        for (var k = 0; k < 2; k++) {
+          var h = document.createElement("span");
+          h.textContent = c;
+          l.appendChild(h);
+        }
         wrap.appendChild(l);
       });
       btn.setAttribute("aria-label", text);
