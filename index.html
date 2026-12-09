@@ -12,10 +12,16 @@
   <meta property="og:title" content="Simaklaw studio — детские игры для Android">
   <meta property="og:description" content="Самозанятый разработчик игр и приложений для Android и браузера.">
   <meta property="og:url" content="https://simaklaw.github.io/">
+  <meta property="og:image" content="https://simaklaw.github.io/assets/img/og/main-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#FFF9F2">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/inter-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261209a">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261209b">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -27,14 +33,14 @@
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Открыть меню">
         <span></span><span></span>
       </button>
-      <ul class="nav-panel" id="site-menu">
-        <li><a href="#apps">Приложения</a></li>
-        <li><a href="/payment/">Оплата и возврат</a></li>
-        <li><a href="/offer/">Оферта</a></li>
-        <li><a href="/privacy/">Политика</a></li>
-        <li><a href="/terms/">Соглашение</a></li>
-        <li><a href="#contacts">Контакты</a></li>
-      </ul>
+      <nav aria-label="Основная навигация">
+        <ul class="nav-panel" id="site-menu">
+          <li><a href="#apps">Приложения</a></li>
+          <li><a href="/privacy/">Политика</a></li>
+          <li><a href="/terms/">Соглашение</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
@@ -123,7 +129,7 @@
               <ul class="slide__chips"><li>Бизиборд</li><li>Кнопочки</li><li>Пупырки</li></ul>
               <div class="card__actions">
                 <a class="btn btn--primary" href="/bizi-knopochki/"><span class="btn__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>Подробнее</a>
-                <a class="btn btn--store" href="https://www.rustore.ru/catalog/app/com.bizi.knopochki" rel="noopener"><span class="rs3d" aria-hidden="true"><i class="rs3d__back"></i><img class="rs3d__face" src="/assets/img/3d/rustore-icon.png" width="96" height="96" alt="" draggable="false"><i class="rs3d__gloss"></i></span>RuStore</a>
+                <a class="btn btn--store" href="https://www.rustore.ru/catalog/app/com.bizi.knopochki" target="_blank" rel="noopener"><span class="rs3d" aria-hidden="true"><i class="rs3d__back"></i><img class="rs3d__face" src="/assets/img/3d/rustore-icon.webp" width="96" height="96" alt="" draggable="false"><i class="rs3d__gloss"></i></span>RuStore</a>
               </div>
             </div>
           </article>
@@ -213,15 +219,13 @@
       <nav aria-label="Документы и контакты">
         <ul>
           <li><a href="/privacy/">Политика</a></li>
-          <li><a href="/offer/">Оферта</a></li>
           <li><a href="/terms/">Соглашение</a></li>
-          <li><a href="/payment/">Оплата и возврат</a></li>
           <li><a href="#contacts">Контакты</a></li>
         </ul>
       </nav>
     </div>
   </footer>
 
-  <script src="/assets/js/site.js?v=20261209a" defer></script>
+  <script src="/assets/js/site.js?v=20261209b" defer></script>
 </body>
 </html>
