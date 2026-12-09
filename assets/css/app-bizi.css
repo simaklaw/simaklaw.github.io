@@ -14,7 +14,7 @@ body.app-bizi{
 .bz-hero{position:relative;padding:132px var(--gutter) 120px;text-align:center;background:linear-gradient(180deg,#FFB955 0%,#FFAA3D 60%,#FF9F2A 100%);overflow:hidden}
 .bz-hero__inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
 .bz-hero img{width:132px;height:132px;border-radius:30px;margin:0 auto 24px;box-shadow:0 10px 0 rgba(58,31,0,.16);animation:bz-bob 4s ease-in-out infinite}
-.bz-hero h1{font-size:clamp(2.4rem,8vw,5rem);margin-bottom:.3em;letter-spacing:-.03em}
+.bz-hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,8vw,4.8rem);margin-bottom:.3em;letter-spacing:-.015em;line-height:1.05;text-wrap:balance;hyphens:none}
 .bz-hero p.lead{font-size:clamp(1.1rem,2.4vw,1.4rem);margin:0 auto 1.4em;max-width:560px}
 .bz-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:28px}
 .bz-hero .btn--secondary{background:rgba(255,246,232,.85)}
