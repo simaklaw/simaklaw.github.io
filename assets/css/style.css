@@ -9,13 +9,18 @@
 @font-face{font-family:"Lora";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/lora-cyrillic-400-italic.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Lora";font-style:italic;font-weight:400;font-display:swap;src:url("../fonts/lora-latin-400-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url("../fonts/playfair-display-cyrillic-wght-normal.woff2") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url("../fonts/playfair-display-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 /* ===== Палитра и настройки: всё меняется здесь ===== */
 :root{
+  color-scheme:light;
+  --font-display:"Playfair Display",Georgia,"Times New Roman",serif;
   --font-sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --font-accent:"Lora",Georgia,"Times New Roman",serif;
 
   --bg:#FFF9F2;            /* фон страницы */
-  --bg-about:#F6E4CF;      /* тёплый крем: блок «О разработчике» */
+  --bg-about:#FBEBD8;      /* тёплый крем: блок «О разработчике» */
   --text:#321C04;          /* основной тёмный текст и иконки */
   --text-muted:#6B5238;    /* второстепенный текст */
   --card:#FFF9F2;          /* карточки и кнопки */
@@ -27,11 +32,11 @@
   --pill-bg:rgba(255,249,242,.92);
   --shadow:0 6px 24px rgba(50,28,4,.14);
   --hero-from:#FFF9F2;
-  --hero-via:#F6E4CF;
-  --hero-to:#D9C4AA;
+  --hero-via:#FCEBD8;
+  --hero-to:#F9D9BB;
   --focus:#8A4B00;
-  --glow-1:rgba(255,190,140,.75);
-  --glow-2:rgba(246,205,150,.85);
+  --glow-1:rgba(255,176,120,.55);
+  --glow-2:rgba(255,214,160,.7);
   --glow-3:rgba(255,255,255,.9);
   --accent-grad:linear-gradient(95deg,#8A4B00 0%,#C8641C 55%,#B8412B 100%);
 
@@ -45,30 +50,6 @@
   --overlap:25px;
   --gutter:16px;
   --maxw:1120px;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#1B1206;
-    --bg-about:#2A1C0B;
-    --text:#F6E4CF;
-    --text-muted:#C9B397;
-    --card:#33230F;
-    --accent:#5A4630;
-    --accent-hover:#6B543A;
-    --btn-primary-bg:#F6E4CF;
-    --btn-primary-bg-hover:#FFF1E0;
-    --btn-primary-text:#321C04;
-    --pill-bg:rgba(42,28,11,.92);
-    --shadow:0 6px 24px rgba(0,0,0,.5);
-    --hero-from:#1B1206;
-    --hero-via:#2A1C0B;
-    --hero-to:#3C2A14;
-    --focus:#FFC27A;
-    --glow-1:rgba(214,120,60,.35);
-    --glow-2:rgba(160,100,40,.35);
-    --glow-3:rgba(255,200,140,.10);
-    --accent-grad:linear-gradient(95deg,#FFD9A8 0%,#FFB070 55%,#FF9A7A 100%);
-  }
 }
 
 /* ===== База ===== */
@@ -278,3 +259,11 @@ html:not(.js) [data-print]{display:none}
 .footer li{white-space:nowrap}
 
 .card__actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Кнопка магазина с 3D-иконкой ===== */
+.btn--store{background:#fff;color:var(--text);padding:6px 24px 6px 6px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 22px -8px rgba(47,107,255,.35),0 2px 6px rgba(50,28,4,.10);border:1px solid rgba(50,28,4,.08)}
+.btn--store:hover{background:#fff;transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 26px -8px rgba(47,107,255,.45),0 3px 8px rgba(50,28,4,.12)}
+.btn--store:active{transform:translateY(0) scale(.98)}
+.btn__3d{width:44px;height:44px;flex:none;transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.btn--store:hover .btn__3d{transform:rotate(-8deg) scale(1.08)}
+@media (prefers-reduced-motion:reduce){.btn__3d,.btn--store{transition:none}.btn--store:hover .btn__3d{transform:none}}
