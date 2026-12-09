@@ -6,6 +6,6 @@
     "check": "html-validate index.html 404.html \"*/index.html\""
   },
   "devDependencies": {
-    "html-validate": "^9.0.0"
+    "html-validate": "^11.26.0"
   }
 }
