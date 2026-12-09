@@ -264,6 +264,57 @@ html:not(.js) [data-print]{display:none}
 .btn--store{background:#fff;color:var(--text);padding:6px 24px 6px 6px;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 22px -8px rgba(47,107,255,.35),0 2px 6px rgba(50,28,4,.10);border:1px solid rgba(50,28,4,.08)}
 .btn--store:hover{background:#fff;transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 12px 26px -8px rgba(47,107,255,.45),0 3px 8px rgba(50,28,4,.12)}
 .btn--store:active{transform:translateY(0) scale(.98)}
-.btn__3d{width:44px;height:44px;flex:none;transition:transform .3s cubic-bezier(.32,.72,0,1)}
-.btn--store:hover .btn__3d{transform:rotate(-8deg) scale(1.08)}
-@media (prefers-reduced-motion:reduce){.btn__3d,.btn--store{transition:none}.btn--store:hover .btn__3d{transform:none}}
+/* ===== RuStore: объёмный значок (файл значка — официальный, эффект только CSS) ===== */
+.btn--store{--rs:48px;perspective:420px;padding:6px 26px 6px 8px;gap:14px}
+.rs3d{position:relative;flex:none;width:var(--rs);height:var(--rs);transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .28s cubic-bezier(.23,1,.32,1);animation:rs-idle 5.5s ease-in-out infinite}
+.rs3d__back,.rs3d__face,.rs3d__gloss{position:absolute;inset:0;width:100%;height:100%;border-radius:23.5%;display:block}
+.rs3d__back{background:linear-gradient(160deg,#0a56c8,#033a99);transform:translateZ(-7px);box-shadow:0 10px 16px -4px rgba(0,60,170,.55),0 3px 6px rgba(0,40,120,.35)}
+.rs3d__face{object-fit:cover;transform:translateZ(0);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55)}
+.rs3d__gloss{transform:translateZ(1px);pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 42%);overflow:hidden}
+.rs3d__gloss::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:rs-sheen 4.6s ease-in-out 1.4s infinite}
+@keyframes rs-idle{0%,100%{rotate:0 1 0 -16deg}50%{rotate:0 1 0 16deg}}
+@keyframes rs-sheen{0%,62%{left:-60%}100%{left:170%}}
+@media (hover:hover) and (pointer:fine){.btn--store:hover .rs3d{animation:none}}
+.bz-hero .btn--store,.bz-cta .btn--store{--rs:56px}
+.btn--soon{background:transparent;color:var(--text-muted);border:1.5px dashed rgba(107,82,56,.4);padding:6px 22px;cursor:default;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.rs3d,.rs3d__gloss::after{animation:none}}
+
+/* ===== Верх главной: заголовок с двух сторон и 3D-композиция ===== */
+.hero{align-items:center;overflow:hidden;overflow:clip}
+.hero h1 .hl{display:block}
+.hero h1 .hl--r{animation:slide-r 1.05s cubic-bezier(.16,1,.3,1) .2s both}
+.hero h1 .hl--l{animation:slide-l 1.05s cubic-bezier(.16,1,.3,1) .55s both}
+@keyframes slide-r{from{opacity:0;transform:translateX(72px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes slide-l{from{opacity:0;transform:translateX(-72px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hero__art{--w:clamp(96px,24vw,132px);position:relative;width:min(92vw,560px);height:clamp(190px,36vw,280px);margin:0 auto 20px;perspective:900px}
+.mark-wrap{position:absolute;left:calc(50% - var(--w)/2);top:calc(50% - var(--w)/2);width:var(--w);height:var(--w);animation:float 6s ease-in-out infinite,pop .9s cubic-bezier(.16,1,.3,1) .05s both}
+.mark-wrap::after{content:"";position:absolute;left:12%;right:12%;bottom:-26px;height:18px;border-radius:50%;background:rgba(150,80,20,.28);filter:blur(10px)}
+.mark{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.mark__back,.mark__face,.mark__gloss{position:absolute;inset:0;border-radius:30%;display:block}
+.mark__back{background:linear-gradient(160deg,#C8641C,#8A4B00);transform:translateZ(-14px);box-shadow:0 18px 26px -10px rgba(138,75,0,.55)}
+.mark__face{background:linear-gradient(145deg,#FFF3E4 0%,#FFD6AE 48%,#F6A66A 100%);display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -6px 14px rgba(200,100,28,.25)}
+.mark__face span{font-family:var(--font-display);font-style:italic;font-weight:800;font-size:calc(var(--w) * .62);line-height:1;background:linear-gradient(160deg,#8A4B00,#C8641C 60%,#B8412B);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transform:translateZ(8px)}
+.mark__gloss{transform:translateZ(9px);pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,0) 45%)}
+.chip3d{position:absolute;width:clamp(52px,12vw,72px);translate:calc(var(--px,0) * var(--k,10) * 1px) calc(var(--py,0) * var(--k,10) * 1px);animation:pop .8s cubic-bezier(.16,1,.3,1) both}
+.chip3d img{display:block;width:100%;height:auto;border-radius:24%;box-shadow:0 12px 20px -8px rgba(120,60,10,.45),0 3px 0 rgba(0,0,0,.10);animation:float 7s ease-in-out infinite}
+.chip3d--a{left:4%;top:6%;--k:16;animation-delay:.25s}.chip3d--a img{rotate:-9deg}
+.chip3d--b{right:3%;top:12%;--k:22;animation-delay:.4s}.chip3d--b img{rotate:8deg;animation-delay:-2s}
+.chip3d--c{left:13%;bottom:2%;--k:12;animation-delay:.55s}.chip3d--c img{rotate:6deg;animation-delay:-4s}
+.chip3d--d{right:13%;bottom:0;--k:18;animation-delay:.7s}.chip3d--d img{rotate:-7deg;animation-delay:-1s}
+.orb{position:absolute;border-radius:50%;translate:calc(var(--px,0) * var(--k,8) * 1px) calc(var(--py,0) * var(--k,8) * 1px);animation:pop 1s cubic-bezier(.16,1,.3,1) .3s both,float 8s ease-in-out infinite}
+.orb--1{width:22px;height:22px;left:28%;top:4%;background:radial-gradient(circle at 30% 30%,#FFD7D3,#FF6B63);--k:26}
+.orb--2{width:16px;height:16px;right:30%;top:2%;background:radial-gradient(circle at 30% 30%,#B8F5DA,#3ED598);--k:30;animation-delay:.4s,-3s}
+.orb--3{width:26px;height:26px;left:30%;bottom:10%;background:radial-gradient(circle at 30% 30%,#CFE4FF,#4A9EFF);--k:20;animation-delay:.5s,-5s}
+.orb--4{width:18px;height:18px;right:28%;bottom:14%;background:radial-gradient(circle at 30% 30%,#E2D4FF,#8B5CFF);--k:24;animation-delay:.6s,-1s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pop{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:reduce){.hero h1 .hl,.mark-wrap,.chip3d,.chip3d img,.orb{animation:none}}
+
+/* ===== Студия в цифрах ===== */
+.stats{list-style:none;margin:36px auto 40px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px}
+.stats li{background:rgba(255,255,255,.7);border:1px solid rgba(50,28,4,.08);border-radius:20px;padding:16px 12px;text-align:center;box-shadow:0 8px 22px -14px rgba(120,60,10,.35)}
+.stats b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stats span{display:block;margin-top:8px;font-size:.82rem;line-height:1.3;color:var(--text-muted)}
+.btn--store .rs3d{width:var(--rs);height:var(--rs)}
+.btn--store .rs3d .rs3d__face,.btn--store .rs3d .rs3d__back,.btn--store .rs3d .rs3d__gloss{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:23.5%}
+.btn--store .rs3d .rs3d__face{animation:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55)}

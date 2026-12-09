@@ -203,4 +203,63 @@
   if (printBtn) {
     printBtn.addEventListener("click", function () { window.print(); });
   }
+
+  /* Параллакс композиции вверху главной и наклон 3D-значков RuStore */
+  var fine = window.matchMedia && matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var calm = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var hero = document.querySelector(".hero");
+  var art = document.querySelector(".hero__art");
+  var mark = document.querySelector(".mark");
+  if (hero && art && mark && fine && !calm) {
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      var px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      var py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      art.style.setProperty("--px", px.toFixed(3));
+      art.style.setProperty("--py", py.toFixed(3));
+      mark.style.setProperty("--ry", (px * 16).toFixed(1) + "deg");
+      mark.style.setProperty("--rx", (-py * 12).toFixed(1) + "deg");
+    });
+    hero.addEventListener("pointerleave", function () {
+      art.style.setProperty("--px", 0); art.style.setProperty("--py", 0);
+      mark.style.setProperty("--ry", "0deg"); mark.style.setProperty("--rx", "0deg");
+    });
+  }
+  if (fine && !calm) {
+    document.querySelectorAll(".btn--store").forEach(function (btn) {
+      var ic = btn.querySelector(".rs3d");
+      if (!ic) return;
+      btn.addEventListener("pointermove", function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.2;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        ic.style.setProperty("--ry", (x * 50).toFixed(1) + "deg");
+        ic.style.setProperty("--rx", (-y * 40).toFixed(1) + "deg");
+      });
+      btn.addEventListener("pointerleave", function () {
+        ic.style.setProperty("--ry", "0deg"); ic.style.setProperty("--rx", "0deg");
+      });
+    });
+  }
+
+  /* Счётчики «в цифрах»: считают от нуля, когда блок виден */
+  var counters = document.querySelectorAll(".stats [data-count]");
+  if (counters.length && "IntersectionObserver" in window && !calm) {
+    var co = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        co.unobserve(en.target);
+        var el = en.target, to = +el.getAttribute("data-count"), t0 = null;
+        el.textContent = "0";
+        function step(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min((t - t0) / 900, 1);
+          el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { co.observe(el); });
+  }
 })();
