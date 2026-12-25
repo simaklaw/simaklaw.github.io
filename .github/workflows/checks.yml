@@ -32,5 +32,6 @@ jobs:
         with:
           args: >-
             --no-progress --accept 200,429
+            --root-dir ${{ github.workspace }}
             --exclude 'rustore\.ru' --exclude 'yandex\.ru' --exclude 'simaklaw\.github\.io'
             './**/*.html'
