@@ -20,14 +20,18 @@ jobs:
       - name: Запрет плейсхолдеров
         run: "! grep -rnE '\\[\\[|ЗАПОЛНИТЬ' --include='*.html' ."
       - name: Запрет внешних ресурсов (сайт без внешних запросов)
-        run: "! grep -rnE '(src|href)=\"https?://' --include='*.html' . | grep -vE 'rel=\"canonical\"|<a |rustore|yandex' | grep -E '<(script|link|img|iframe)'"
+        run: "! grep -rnE '(src|href)=\"https?://' --include='*.html' . | grep -vE 'rel=\"canonical\"|rel=\"alternate\"|<a |rustore|yandex' | grep -E '<(script|link|img|iframe)'"
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
-      - run: npx html-validate "index.html" "404.html" "*/index.html"
+      - name: Validate every HTML page, including nested legal documents
+        shell: bash
+        run: |
+          mapfile -d '' html_files < <(find . -type f -name '*.html' -not -path './node_modules/*' -not -path './.git/*' -print0)
+          npx html-validate "${html_files[@]}"
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: >-
